@@ -2,10 +2,14 @@
 
 "use client";
 
+import React from "react";
 import { columns } from "@/components/Table/columns";
 import { DataTable } from "@/components/Table/data-table";
 import { SerializedItem } from "@/lib/mongo/pantry";
 import { formatDate } from "@/utils/date";
+import { CardComponent } from "@/components/Card";
+import { TabsComponent } from "@/components/Tabs";
+import Navbar from "@/components/Navbar/navbar";
 
 export const data: SerializedItem[] = [
   {
@@ -85,6 +89,9 @@ export const data: SerializedItem[] = [
 export default function Home() {
   return (
     <div>
+      <Navbar />
+      <CardComponent />
+      <TabsComponent />
       <DataTable columns={columns} data={data} />
     </div>
   );
