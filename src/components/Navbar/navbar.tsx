@@ -1,31 +1,23 @@
-// Yuan Jose - Created Navbar component with AddItemModal and AddCategoryModal
-
-
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
-import AddItemModal, { PantryItemInput } from "./AddItemModal";
+import AddItemModal from "./AddItemModal";
 import AddCategoryModal from "./AddCategoryModal";
-
-export type { PantryItemInput };
+import type { Category, SerializedItem } from "@/lib/mongo/pantry";
 
 interface NavbarProps {
-  categories?: string[];
-  onAddItem?: (item: PantryItemInput) => void;
-  onAddCategory?: (category: string) => void;
+  categories?: Category[];
+  onItemAdded?: (item: SerializedItem) => void;
+  onCategoryAdded?: (category: Category) => void;
 }
 
-export default function Navbar({
-  categories = ["Grains", "Canned Goods", "Beverages", "Snacks", "Condiments"],
-  onAddItem,
-  onAddCategory,
-}: NavbarProps) {
+export default function Navbar({ categories = [], onItemAdded, onCategoryAdded }: NavbarProps) {
   const [modal, setModal] = useState<"item" | "category" | null>(null);
 
   return (
     <>
-      <header className="w-full bg-[#E6E6E6] text-black">
+      <header className="w-full bg-[#D9D9D9] text-black">
         <nav className="mx-auto flex w-full items-center justify-between px-4 py-4 sm:px-6">
           <Link href="/" className="flex items-center gap-3 text-3xl font-normal tracking-tight sm:text-5xl">
             <img src="/Wellevate-logo.svg" alt="Wellevate Logo" className="h-12 w-auto sm:h-16" />
@@ -42,8 +34,8 @@ export default function Navbar({
         </nav>
       </header>
 
-      <AddItemModal isOpen={modal === "item"} onClose={() => setModal(null)} categories={categories} onAddItem={onAddItem} />
-      <AddCategoryModal isOpen={modal === "category"} onClose={() => setModal(null)} onAddCategory={onAddCategory} />
+      <AddItemModal isOpen={modal === "item"} onClose={() => setModal(null)} categories={categories} onItemAdded={onItemAdded} />
+      <AddCategoryModal isOpen={modal === "category"} onClose={() => setModal(null)} onCategoryAdded={onCategoryAdded} />
     </>
   );
 }
