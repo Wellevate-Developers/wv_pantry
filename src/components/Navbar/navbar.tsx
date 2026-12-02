@@ -23,7 +23,7 @@ export default function Navbar({
 
   return (
     <>
-      <header className="w-full bg-[#D1D1D1] text-black">
+      <header className="w-full bg-[#D1D1D1] text-black rounded-lg">
         <nav className="mx-auto flex w-full items-center justify-between px-4 py-4 sm:px-6">
           <Link
             href="/"
