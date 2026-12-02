@@ -30,14 +30,14 @@ export const columns = columnHelper.columns([
       <DataTableColumnHeader column={column} title="Quantity" />
     ),
   }),
-  columnHelper.accessor("acquisition_date", {
-    header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Acquisition Date" />
-    ),
-  }),
   columnHelper.accessor("expiry_date", {
     header: ({ column }) => (
       <DataTableColumnHeader column={column} title="Expiry Date" />
+    ),
+  }),
+  columnHelper.accessor("acquisition_date", {
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title="Acquisition Date" />
     ),
   }),
   columnHelper.display({

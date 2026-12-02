@@ -1,4 +1,4 @@
-/** Lea Marie Somoson - Created Created Data Table + Displayed fetched data + Fixed UI layout**/
+/** Lea Marie Somoson - Created Created Data Table + Displayed fetched data + Fixed UI layout **/
 
 /** Yuan Jose - Connected the Item modal and Category modal to the Data Table **/
 
