@@ -1,6 +1,6 @@
 // Russel - Created the tabs above the table, which shows the category.
 
-import { TableComponent } from "@/components/Table";
+import { DataTable } from "@/components/Table/data-table";
 
 import {
     Tabs,
@@ -20,10 +20,8 @@ export function TabsComponent() {
             </TabsList>
 
             <TabsContent value="view-all">
-                <TableComponent />
             </TabsContent>
             <TabsContent value="beverages">
-                <TableComponent />
             </TabsContent>
             <TabsContent value="kapeng-barako">
                 
@@ -32,4 +30,3 @@ export function TabsComponent() {
         
     )
 }
-// Russel
