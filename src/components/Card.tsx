@@ -1,4 +1,4 @@
-// Russel
+// Russel - Created the three cards above, which catches data for Percent, Expiration, and Refill Date.
 
 import {
     Card,

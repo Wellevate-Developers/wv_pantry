@@ -1,4 +1,5 @@
-// Russel
+// Russel - Created the tabs above the table, which shows the category.
+
 import { TableComponent } from "@/components/Table";
 
 import {
