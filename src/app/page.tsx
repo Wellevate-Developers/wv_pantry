@@ -1,17 +1,40 @@
 /** Lea Marie Somoson - Created Created Data Table **/
 
-/** Yuan Jose - Connected the Item modal and Category modal to the Data Table **/
-
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { columns } from "@/components/Table/columns";
-import { DataTable } from "@/components/Table/data-table";
 import type { Category, SerializedItem } from "@/lib/mongo/pantry";
 import { formatDate } from "@/utils/date";
 import { CardComponent } from "@/components/Card";
 import { TabsComponent } from "@/components/Tabs";
 import Navbar from "@/components/Navbar/navbar";
+
+export const data: SerializedItem[] = [
+  {
+    id: "1",
+    category_name: "Category A",
+    name: "Item 1",
+    acquisition_date: formatDate(String(new Date())),
+    expiry_date: formatDate(String(new Date())),
+    quantity: 50,
+  },
+  {
+    id: "2",
+    category_name: "Category B",
+    name: "Item 2",
+    acquisition_date: formatDate(String(new Date())),
+    expiry_date: formatDate(String(new Date())),
+    quantity: 10,
+  },
+  {
+    id: "3",
+    category_name: "Category C",
+    name: "Item 3",
+    acquisition_date: formatDate(String(new Date())),
+    expiry_date: formatDate(String(new Date())),
+    quantity: 25,
+  },
+];
 
 type RawCategoryDoc = {
   _id?: string;
@@ -34,7 +57,7 @@ type RawItemDoc = {
 
 export default function Home() {
   const [categories, setCategories] = useState<Category[]>([]);
-  const [items, setItems] = useState<SerializedItem[]>([]);
+  const [items, setItems] = useState<SerializedItem[]>(data);
 
   const loadPantryData = async () => {
     try {
@@ -58,28 +81,33 @@ export default function Home() {
         categoryMap.set(cat.id, cat.name);
       }
 
-      const mappedItems: SerializedItem[] = Array.isArray(itemDocs)
-        ? itemDocs.map((item) => {
-            const rawAcq = item.acquisition_date ?? item.acquisitionDate ?? String(new Date());
-            const rawExp = item.expiry_date ?? item.expiryDate ?? String(new Date());
-            const resolvedCategoryName =
-              item.category_name ??
-              (item.categoryId ? categoryMap.get(String(item.categoryId)) : undefined) ??
-              "Uncategorized";
+      if (Array.isArray(itemDocs) && itemDocs.length > 0) {
+        const mappedItems: SerializedItem[] = itemDocs.map((item) => {
+          const rawAcq =
+            item.acquisition_date ?? item.acquisitionDate ?? String(new Date());
+          const rawExp =
+            item.expiry_date ?? item.expiryDate ?? String(new Date());
+          const resolvedCategoryName =
+            item.category_name ??
+            (item.categoryId
+              ? categoryMap.get(String(item.categoryId))
+              : undefined) ??
+            "Uncategorized";
 
-            return {
-              id: item.id ?? String(item._id),
-              category_name: resolvedCategoryName,
-              name: item.name,
-              acquisition_date: formatDate(rawAcq),
-              expiry_date: formatDate(rawExp),
-              quantity: Number(item.quantity) || 0,
-            };
-          })
-        : [];
+          return {
+            id: item.id ?? String(item._id),
+            category_name: resolvedCategoryName,
+            name: item.name,
+            acquisition_date: formatDate(rawAcq),
+            expiry_date: formatDate(rawExp),
+            quantity: Number(item.quantity) || 0,
+          };
+        });
+
+        setItems(mappedItems);
+      }
 
       setCategories(mappedCategories);
-      setItems(mappedItems);
     } catch (err) {
       console.error("Failed to load pantry data:", err);
     }
@@ -116,8 +144,7 @@ export default function Home() {
         onItemAdded={handleItemAdded}
       />
       <CardComponent />
-      <TabsComponent />
-      <DataTable columns={columns} data={items} />
+      <TabsComponent data={items} categories={categories} />
     </div>
   );
 }
