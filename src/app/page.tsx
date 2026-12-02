@@ -88,7 +88,7 @@ export const data: SerializedItem[] = [
 
 export default function Home() {
   return (
-    <div>
+    <div className="flex flex-col gap-5">
       <Navbar />
       <CardComponent />
       <TabsComponent />
