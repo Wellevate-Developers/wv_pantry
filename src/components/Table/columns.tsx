@@ -55,8 +55,6 @@ export const columns = columnHelper.columns([
                 body: JSON.stringify({ id: item.id }),
               });
 
-              console.log("deleting item");
-
               const data = await response.json();
               if (!response.ok || data.success === false) {
                 throw new Error(
