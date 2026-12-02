@@ -30,19 +30,17 @@ export default function AddCategoryModal({
     setError("");
 
     try {
-      const id = crypto.randomUUID();
       const res = await fetch("/api/category", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, name: trimmed }),
+        body: JSON.stringify({ name: trimmed }),
       });
       const data = await res.json();
       if (!res.ok || data.success === false) {
         throw new Error(data.message || data.error || "Failed to add category");
       }
 
-      const createdId =
-        data.category?.id ?? data.item?.insertedId?.toString() ?? id;
+      const createdId = data.category?.id ?? data.item?.insertedId?.toString();
 
       onCategoryAdded?.({ id: createdId, name: trimmed });
       setName("");
@@ -75,7 +73,9 @@ export default function AddCategoryModal({
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="mb-1 block text-sm font-medium">Category Name</label>
+            <label className="mb-1 block text-sm font-medium">
+              Category Name
+            </label>
             <input
               type="text"
               required
