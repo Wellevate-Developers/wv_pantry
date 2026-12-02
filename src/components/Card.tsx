@@ -37,7 +37,7 @@ export function CardComponent({ data }: CardComponentProps) {
 
   const cardsData = [
     { id: 1, title: "Total Pantry Items", value: sum },
-    { id: 2, title: "Earlist Expiration Date", value: latestExpiry },
+    { id: 2, title: "Earliest Expiration Date", value: latestExpiry },
     { id: 3, title: "Latest Acquisition Date", value: latestAcquisition },
   ];
 
