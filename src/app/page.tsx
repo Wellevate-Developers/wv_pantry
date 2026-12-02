@@ -1,6 +1,5 @@
 /** Lea Marie Somoson - Created Created Data Table **/
 
-
 /** Yuan Jose - Connected the Item modal and Category modal to the Data Table **/
 
 "use client";
@@ -124,7 +123,7 @@ export default function Home() {
     setCategories((prev) =>
       prev.some((c) => c.id === newCategory.id || c.name === newCategory.name)
         ? prev
-        : [...prev, newCategory]
+        : [...prev, newCategory],
     );
   };
 
@@ -140,14 +139,16 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col font-aptos">
       <Navbar
         categories={categories}
         onCategoryAdded={handleCategoryAdded}
         onItemAdded={handleItemAdded}
       />
-      <CardComponent />
-      <TabsComponent data={items} categories={categories} />
+      <div className="flex flex-col gap-5 py-5 px-20">
+        <CardComponent />
+        <TabsComponent data={data} />
+      </div>
     </div>
   );
 }
