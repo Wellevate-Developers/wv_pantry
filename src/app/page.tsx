@@ -2,7 +2,6 @@
 
 "use client";
 
-import React from "react";
 import { columns } from "@/components/Table/columns";
 import { DataTable } from "@/components/Table/data-table";
 import { SerializedItem } from "@/lib/mongo/pantry";
@@ -88,11 +87,13 @@ export const data: SerializedItem[] = [
 
 export default function Home() {
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col font-aptos">
       <Navbar />
-      <CardComponent />
-      <TabsComponent />
-      <DataTable columns={columns} data={data} />
+      <div className="flex flex-col gap-5 py-5 px-20">
+        <CardComponent />
+        <TabsComponent />
+        <DataTable columns={columns} data={data} />
+      </div>
     </div>
   );
 }
