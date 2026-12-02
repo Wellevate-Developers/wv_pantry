@@ -1,4 +1,4 @@
-/** Lea Marie Somoson - Created Created Data Table **/
+/** Lea Marie Somoson - Created Created Data Table + Displayed fetched data + Fixed UI layout**/
 
 /** Yuan Jose - Connected the Item modal and Category modal to the Data Table **/
 
@@ -147,7 +147,7 @@ export default function Home() {
       />
       <div className="flex flex-col gap-5 py-5 px-20">
         <CardComponent />
-        <TabsComponent data={data} />
+        <TabsComponent data={items} />
       </div>
     </div>
   );
