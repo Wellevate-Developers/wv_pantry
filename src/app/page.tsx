@@ -112,7 +112,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col gap-5 py-5 px-20 font-aptos">
+    <div className="flex flex-col font-aptos">
       <Navbar
         categories={categories}
         onCategoryAdded={handleCategoryAdded}
