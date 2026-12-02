@@ -63,8 +63,9 @@ export const columns = columnHelper.columns([
                   data.message || data.error || "Failed to delete item",
                 );
               }
-            }}
-          >
+
+              window.location.reload();
+            }}>
             <Trash /> Delete
           </Button>
         </div>
