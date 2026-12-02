@@ -9,7 +9,11 @@ interface AddCategoryModalProps {
   onCategoryAdded?: (category: Category) => void;
 }
 
-export default function AddCategoryModal({ isOpen, onClose, onCategoryAdded }: AddCategoryModalProps) {
+export default function AddCategoryModal({
+  isOpen,
+  onClose,
+  onCategoryAdded,
+}: AddCategoryModalProps) {
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -36,9 +40,7 @@ export default function AddCategoryModal({ isOpen, onClose, onCategoryAdded }: A
       }
 
       const createdId =
-        data.category?.id ??
-        data.item?.insertedId?.toString() ??
-        id;
+        data.category?.id ?? data.item?.insertedId?.toString() ?? id;
 
       onCategoryAdded?.({ id: createdId, name: trimmed });
       setName("");
@@ -51,11 +53,23 @@ export default function AddCategoryModal({ isOpen, onClose, onCategoryAdded }: A
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
-      <div className="w-full max-w-sm rounded-lg bg-white p-6 text-black shadow-xl" onClick={(e) => e.stopPropagation()}>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-sm rounded-lg bg-white p-6 text-black shadow-xl"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-xl font-semibold">Add Category</h2>
-          <button type="button" onClick={onClose} className="cursor-pointer text-gray-500 hover:text-black">✕</button>
+          <button
+            type="button"
+            onClick={onClose}
+            className="cursor-pointer text-gray-500 hover:text-black"
+          >
+            ✕
+          </button>
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
@@ -71,8 +85,18 @@ export default function AddCategoryModal({ isOpen, onClose, onCategoryAdded }: A
           </div>
           {error && <p className="text-sm text-red-600">{error}</p>}
           <div className="flex justify-end gap-2 pt-2">
-            <button type="button" onClick={onClose} className="cursor-pointer rounded-md border border-gray-300 px-4 py-2 text-sm hover:bg-gray-100">Cancel</button>
-            <button type="submit" disabled={loading} className="cursor-pointer rounded-md bg-black px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50">
+            <button
+              type="button"
+              onClick={onClose}
+              className="cursor-pointer rounded-md border border-gray-300 px-4 py-2 text-sm hover:bg-gray-100"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={loading}
+              className="cursor-pointer rounded-md bg-black px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
+            >
               {loading ? "Saving..." : "Save Category"}
             </button>
           </div>
