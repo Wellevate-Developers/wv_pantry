@@ -1,3 +1,5 @@
+/** Yuan Jose - Created the Navbar component **/
+
 "use client";
 
 import { useState } from "react";
@@ -21,7 +23,7 @@ export default function Navbar({
 
   return (
     <>
-      <header className="w-full bg-[#D9D9D9] text-black">
+      <header className="w-full bg-[#D1D1D1] text-black">
         <nav className="mx-auto flex w-full items-center justify-between px-4 py-4 sm:px-6">
           <Link
             href="/"
@@ -47,7 +49,7 @@ export default function Navbar({
               onClick={() => setModal("category")}
               className="cursor-pointer text-base hover:opacity-70 sm:text-lg"
             >
-              Add Cat
+              Add Category
             </button>
           </div>
         </nav>

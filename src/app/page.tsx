@@ -1,5 +1,8 @@
 /** Lea Marie Somoson - Created Created Data Table **/
 
+
+/** Yuan Jose - Connected the Item modal and Category modal to the Data Table **/
+
 "use client";
 
 import React, { useEffect, useState } from "react";

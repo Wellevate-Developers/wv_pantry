@@ -1,3 +1,5 @@
+/** Yuan Jose - Added the Category Modal **/
+
 "use client";
 
 import { useState } from "react";
