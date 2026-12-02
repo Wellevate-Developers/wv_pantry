@@ -11,8 +11,17 @@ export type Item = {
   id: string;
   categoryId: ObjectId;
   name: string;
-  acquisitionDate: string;
+  acquisitionDate: Date;
   expiryDate: Date;
+  quantity: number;
+};
+
+export type SerializedItem = {
+  id: string;
+  category_name: string;
+  name: string;
+  acquisition_date: string;
+  expiry_date: string;
   quantity: number;
 };
 
