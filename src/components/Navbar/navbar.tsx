@@ -25,7 +25,7 @@ export default function Navbar({
 
   return (
     <>
-      <header className="w-full bg-[#D9D9D9] text-black">
+      <header className="w-full bg-[#E6E6E6] text-black">
         <nav className="mx-auto flex w-full items-center justify-between px-4 py-4 sm:px-6">
           <Link href="/" className="flex items-center gap-3 text-3xl font-normal tracking-tight sm:text-5xl">
             <img src="/Wellevate-logo.svg" alt="Wellevate Logo" className="h-12 w-auto sm:h-16" />
