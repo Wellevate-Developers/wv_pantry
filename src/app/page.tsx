@@ -1,4 +1,4 @@
-/** Lea Marie Somoson - Created Created Data Table + Displayed fetched data + Fixed UI layout**/
+/** Lea Marie Somoson - Created Created Data Table + Displayed fetched data + Fixed UI layout **/
 
 /** Yuan Jose - Connected the Item modal and Category modal to the Data Table **/
 
@@ -10,33 +10,6 @@ import { formatDate } from "@/utils/date";
 import { CardComponent } from "@/components/Card";
 import { TabsComponent } from "@/components/Tabs";
 import Navbar from "@/components/Navbar/navbar";
-
-export const data: SerializedItem[] = [
-  {
-    id: "1",
-    category_name: "Category A",
-    name: "Item 1",
-    acquisition_date: formatDate(String(new Date())),
-    expiry_date: formatDate(String(new Date())),
-    quantity: 50,
-  },
-  {
-    id: "2",
-    category_name: "Category B",
-    name: "Item 2",
-    acquisition_date: formatDate(String(new Date())),
-    expiry_date: formatDate(String(new Date())),
-    quantity: 10,
-  },
-  {
-    id: "3",
-    category_name: "Category C",
-    name: "Item 3",
-    acquisition_date: formatDate(String(new Date())),
-    expiry_date: formatDate(String(new Date())),
-    quantity: 25,
-  },
-];
 
 type RawCategoryDoc = {
   _id?: string;
@@ -59,7 +32,7 @@ type RawItemDoc = {
 
 export default function Home() {
   const [categories, setCategories] = useState<Category[]>([]);
-  const [items, setItems] = useState<SerializedItem[]>(data);
+  const [items, setItems] = useState<SerializedItem[]>([]);
 
   const loadPantryData = async () => {
     try {
@@ -139,14 +112,14 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col gap-5 py-5 px-20 font-aptos">
+    <div className="flex flex-col py-2 px-2 font-aptos">
       <Navbar
         categories={categories}
         onCategoryAdded={handleCategoryAdded}
         onItemAdded={handleItemAdded}
       />
       <div className="flex flex-col gap-5 py-5 px-20">
-        <CardComponent data={data} />
+        <CardComponent data={items} />
         <TabsComponent data={items} />
       </div>
     </div>

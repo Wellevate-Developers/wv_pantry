@@ -58,7 +58,7 @@ export async function DELETE(req: NextRequest) {
         message: "Category deleted",
         item: deletedItem,
       },
-      { status: 201 },
+      { status: 200 },
     );
   } catch (error) {
     return failure(`Failed to Delete Item: ${error}`);

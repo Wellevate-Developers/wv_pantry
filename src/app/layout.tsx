@@ -1,3 +1,5 @@
+/** Yuan Jose - Edited The Layout Component **/
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
@@ -43,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body
-        className={`${aptos.variable} ${visbyBold.variable} antialiased min-h-full flex flex-col`}
+        className={`${aptos.className} ${aptos.variable} ${visbyBold.variable} font-bold antialiased min-h-full flex flex-col`}
       >
         {children}
       </body>
