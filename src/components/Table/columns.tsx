@@ -40,7 +40,7 @@ export const columns = columnHelper.columns([
       const item = row.original;
 
       return (
-        <div className="flex flex-row gap-2">
+        <div className="flex flex-row gap-2 justify-end">
           <Button variant="outline" onClick={() => {}}>
             <SquarePen /> Edit
           </Button>
@@ -65,7 +65,8 @@ export const columns = columnHelper.columns([
               }
 
               window.location.reload();
-            }}>
+            }}
+          >
             <Trash /> Delete
           </Button>
         </div>
