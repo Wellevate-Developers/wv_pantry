@@ -87,13 +87,10 @@ export const data: SerializedItem[] = [
 
 export default function Home() {
   return (
-    <div className="flex flex-col font-aptos">
+    <div className="flex flex-col gap-5 py-5 px-20">
       <Navbar />
-      <div className="flex flex-col gap-5 py-5 px-20">
-        <CardComponent />
-        <TabsComponent />
-        <DataTable columns={columns} data={data} />
-      </div>
+      <CardComponent />
+      <TabsComponent data={data} />
     </div>
   );
 }
