@@ -28,11 +28,11 @@ export function CardComponent({ data }: CardComponentProps) {
   const latestAcquisition =
     data.length! > 0
       ? data.reduce((latest, current) =>
-          new Date(current.acquisition_date).getTime() >
+          new Date(current.acquisition_date).getTime() <
           new Date(latest.acquisition_date).getTime()
             ? current
             : latest,
-        ).expiry_date
+        ).acquisition_date
       : "N/A";
 
   const cardsData = [
