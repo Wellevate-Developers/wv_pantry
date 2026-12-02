@@ -1,15 +1,16 @@
 "use client";
 
-import React from "react";
-
+import { CardComponent } from "@/components/Card";
+import { TabsComponent} from "@/components/Tabs";
 import { TableComponent } from "@/components/Table";
 import Navbar from "@/components/Navbar/navbar";
 
 export default function Home() {
   return (
     <div>
-      <Navbar />
-      <TableComponent />
+      <CardComponent />
+      <TabsComponent />
+      {/*<TableComponent />*/}
     </div>
   );
 }
