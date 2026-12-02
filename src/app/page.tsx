@@ -89,7 +89,7 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-5 py-5 px-20">
       <Navbar />
-      <CardComponent />
+      <CardComponent data={data} />
       <TabsComponent data={data} />
     </div>
   );
