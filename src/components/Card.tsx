@@ -23,7 +23,7 @@ export function CardComponent({ data }: CardComponentProps) {
   const latestExpiry =
     data.length! > 0
       ? data.reduce((latest, current) =>
-          new Date(current.expiry_date).getTime() >
+          new Date(current.expiry_date).getTime() <
           new Date(latest.expiry_date).getTime()
             ? current
             : latest,
@@ -41,9 +41,9 @@ export function CardComponent({ data }: CardComponentProps) {
       : "N/A";
 
   const cardsData = [
-    { id: 1, title: "Total", value: sum },
-    { id: 2, title: "Expiration Date", value: latestExpiry },
-    { id: 3, title: "Refill Date", value: latestAcquisition },
+    { id: 1, title: "Total Pantry Items", value: sum },
+    { id: 2, title: "Earliest Expiration Date", value: latestExpiry },
+    { id: 3, title: "Latest Acquisition Date", value: latestAcquisition },
   ];
 
   return (
@@ -51,7 +51,8 @@ export function CardComponent({ data }: CardComponentProps) {
       {cardsData.map((item) => (
         <Card
           key={item.id}
-          className="dark:bg-accent-11 dark:border-accent-7 flex h-full min-h-0 w-full min-w-0 flex-col gap-2.5 rounded-xl border text-center">
+          className="dark:bg-accent-11 dark:border-accent-7 flex h-full min-h-0 w-full min-w-0 flex-col gap-2.5 rounded-xl border text-center"
+        >
           <CardHeader className="pb-1">
             <CardTitle className="text-sm font-medium text-muted-foreground">
               {item.title}

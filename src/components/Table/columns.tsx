@@ -40,7 +40,7 @@ export const columns = columnHelper.columns([
       const item = row.original;
 
       return (
-        <div className="flex flex-row gap-2">
+        <div className="flex flex-row gap-2 justify-end">
           <Button variant="outline" onClick={() => {}}>
             <SquarePen /> Edit
           </Button>
@@ -55,14 +55,14 @@ export const columns = columnHelper.columns([
                 body: JSON.stringify({ id: item.id }),
               });
 
-              console.log("deleting item");
-
               const data = await response.json();
               if (!response.ok || data.success === false) {
                 throw new Error(
                   data.message || data.error || "Failed to delete item",
                 );
               }
+
+              window.location.reload();
             }}
           >
             <Trash /> Delete
