@@ -1,4 +1,4 @@
-// DYNAMIC
+// Russel - Created the Tabs where the categories are found, showing the items under the category chosen.
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DataTable } from "@/components/Table/data-table";
