@@ -1,3 +1,5 @@
+/** Yuan Jose - Created The Navbar Component **/
+
 "use client";
 
 import { useState } from "react";
