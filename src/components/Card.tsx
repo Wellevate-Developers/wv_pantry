@@ -12,10 +12,15 @@ interface CardComponentProps {
     data: SerializedItem[];
 }
 
+interface DataItem {
+    acquisition_date: string;
+    expiry_date: string;
+}
+
 export function CardComponent({ data }: CardComponentProps) {
 
     const latestExpiry =
-        data.length !> 0
+        data.length! > 0
             ? data.reduce((latest, current) =>
                 new Date(current.expiry_date).getTime() >
                     new Date(latest.expiry_date).getTime()
@@ -23,9 +28,9 @@ export function CardComponent({ data }: CardComponentProps) {
                     : latest
             ).expiry_date
             : "N/A";
-    
+
     const latestAcquisition =
-        data.length !> 0
+        data.length! > 0
             ? data.reduce((latest, current) =>
                 new Date(current.acquisition_date).getTime() >
                     new Date(latest.acquisition_date).getTime()
@@ -37,7 +42,7 @@ export function CardComponent({ data }: CardComponentProps) {
     const cardsData = [
         { id: 1, title: "Percent", value: "0%" },
         { id: 2, title: "Expiration Date", value: latestExpiry },
-        { id: 3, title: "Refill Date", value: latestAcquisition },
+        { id: 3, title: "Acquisition Date", value: latestAcquisition },
     ];
 
     return (
