@@ -43,7 +43,9 @@ export default function Navbar({
             <button
               type="button"
               onClick={() => setModal("item")}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 sm:px-5 sm:text-base"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-neutral-900/25 bg-white/85
+               px-4 py-2.5 text-sm font-medium text-neutral-900 shadow-xs transition-all hover:border-neutral-900/50 hover:bg-white
+                active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 sm:px-5 sm:text-base"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -60,7 +62,9 @@ export default function Navbar({
             <button
               type="button"
               onClick={() => setModal("category")}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-neutral-900/25 bg-white/85 px-4 py-2.5 text-sm font-medium text-neutral-900 shadow-xs transition-all hover:border-neutral-900/50 hover:bg-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 sm:px-5 sm:text-base"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-neutral-900 px-4 py-2.5 text-sm 
+              font-medium text-white shadow-sm transition-all hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-2 
+              focus-visible:outline-offset-2 focus-visible:outline-neutral-900 sm:px-5 sm:text-base"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
