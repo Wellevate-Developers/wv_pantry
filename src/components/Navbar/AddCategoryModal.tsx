@@ -1,5 +1,4 @@
-// Yuan Jose - Created the Additemodal component to allow users to add pantry items with name, category, quantity, unit, and optional expiry date.
-
+// Yuan Jose - Created the AddCategoryModal component to allow users to add new categories for pantry items.
 "use client";
 
 

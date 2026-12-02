@@ -1,4 +1,4 @@
-// Yuan Jose - Created Navbar component with AddItemModal and AddCategoryModal functionality
+// Yuan Jose - Created Navbar component with AddItemModal and AddCategoryModal
 
 
 "use client";
