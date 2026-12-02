@@ -10,11 +10,9 @@ import Navbar from "@/components/Navbar/navbar";
 export default function Home() {
   return (
     <div>
+      <Navbar />
       <CardComponent />
       <TabsComponent />
-      {/*<TableComponent />*/}
-      <Navbar />
-      <TableComponent />
     </div>
   );
 }
