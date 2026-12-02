@@ -3,55 +3,49 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DataTable } from "@/components/Table/data-table";
 import { columns } from "@/components/Table/columns";
-import { SerializedItem } from "@/lib/mongo/pantry";
+import type { Category, SerializedItem } from "@/lib/mongo/pantry";
 
 interface TabsComponentProps {
-    data: SerializedItem[];
+  data: SerializedItem[];
+  categories?: Category[];
 }
 
-export function TabsComponent({ data }: TabsComponentProps) {
+export function TabsComponent({ data, categories = [] }: TabsComponentProps) {
+  const uniqueCategories = Array.from(
+    new Set(
+      [
+        ...categories.map((cat) => cat.name?.trim()),
+        ...data.map((item) => item.category_name?.trim()),
+      ].filter((category): category is string => Boolean(category))
+    )
+  );
 
-    // Para ma extract yung category name and maalis empty/null values
-    const uniqueCategories = Array.from(
-        new Set(
-            data
-                .map((item) => item.category_name?.trim())
-                .filter((category): category is string => Boolean(category))
-        )
-    );
+  return (
+    <Tabs defaultValue="all-items" className="w-full">
+      <TabsList>
+        <TabsTrigger value="all-items">All Items</TabsTrigger>
 
-    return (
-        <Tabs defaultValue="all-items" className="w-full">
-            <TabsList>
+        {uniqueCategories.map((category) => (
+          <TabsTrigger key={category} value={category}>
+            {category}
+          </TabsTrigger>
+        ))}
+      </TabsList>
 
-                {/* All Items Category */}
-                <TabsTrigger value="all-items">All Items</TabsTrigger>
+      <TabsContent value="all-items">
+        <DataTable columns={columns} data={data} />
+      </TabsContent>
 
-                {/* Dynamic Created Categories */}
-                {uniqueCategories.map((category) => (
-                    <TabsTrigger key={category} value={category}>
-                        {category}
-                    </TabsTrigger>
-                ))}
-            </TabsList>
-
-            {/* All Items */}
-            <TabsContent value="all-items">
-                <DataTable columns={columns} data={data} />
-            </TabsContent>
-
-            {/* Per Category */}
-            {uniqueCategories.map((category) => (
-                <TabsContent key={category} value={category}>
-                    <DataTable
-                        columns={columns}
-                        data={data.filter(
-                            (item) => item.category_name?.trim() === category
-                        )}
-                    />
-                </TabsContent>
-            ))}
-        </Tabs>
-    );
-
+      {uniqueCategories.map((category) => (
+        <TabsContent key={category} value={category}>
+          <DataTable
+            columns={columns}
+            data={data.filter(
+              (item) => item.category_name?.trim() === category
+            )}
+          />
+        </TabsContent>
+      ))}
+    </Tabs>
+  );
 }
