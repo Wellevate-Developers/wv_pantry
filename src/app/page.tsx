@@ -91,8 +91,7 @@ export default function Home() {
     <div className="flex flex-col gap-5">
       <Navbar />
       <CardComponent />
-      <TabsComponent />
-      <DataTable columns={columns} data={data} />
+      <TabsComponent data={data} />
     </div>
   );
 }
