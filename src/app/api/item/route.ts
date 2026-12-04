@@ -7,7 +7,6 @@ function failure(message: string) {
 }
 
 // Charles David Vivas - Set Up Item Routes [Get, Post, Patch, Delete]
-
 export async function GET() {
   try {
     const collection = await getItemCollection();
@@ -39,6 +38,23 @@ export async function POST(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
   try {
+    const item = await req.json();
+    const itemId = new ObjectId(item.id);
+
+    const collection = await getItemCollection();
+    const updatedItem = await collection.findOneAndUpdate(
+      { _id: itemId },
+      { $set: item },
+    );
+
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Category updated",
+        item: updatedItem,
+      },
+      { status: 201 },
+    );
   } catch (error) {
     return failure(`Failed to Patch Categories: ${error}`);
   }

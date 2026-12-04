@@ -1,6 +1,6 @@
 import { MongoClient, type MongoClientOptions } from "mongodb";
 
-// Charles David Vivas - Set Up Initial DB Connection
+// Charles David Vivas - Set Up DB Connection
 declare global {
   var _mongoClientPromise: Promise<MongoClient> | undefined;
 }
