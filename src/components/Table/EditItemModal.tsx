@@ -1,3 +1,5 @@
+/** Lea - Added the Edit Modal for the Pantry Item **/
+
 "use client";
 
 import { useState } from "react";

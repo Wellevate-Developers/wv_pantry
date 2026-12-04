@@ -1,4 +1,5 @@
-/** Yuan Jose - Edited The Layout Component **/
+/** Yuan Jose - Edited The Layout Component + Applied fonts **/
+/** Lea - Added local fonts in repository + Changed title and description **/
 
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";

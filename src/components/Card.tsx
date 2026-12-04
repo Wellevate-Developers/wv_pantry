@@ -1,4 +1,5 @@
 // Russel - Created Card that shows the Percent, Latest Acquisition Date (Refill), and Nearest Expiry Date.
+// Lea - Fixed labels for clearer message + bug fix on the filtering the nearest expiry date + last acquisition date
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SerializedItem } from "@/lib/mongo/pantry";
@@ -33,11 +34,11 @@ export function CardComponent({ data }: CardComponentProps) {
   const latestAcquisition =
     data.length! > 0
       ? data.reduce((latest, current) =>
-          new Date(current.acquisition_date).getTime() >
+          new Date(current.acquisition_date).getTime() <
           new Date(latest.acquisition_date).getTime()
             ? current
             : latest,
-        ).expiry_date
+        ).acquisition_date
       : "N/A";
 
   const cardsData = [
