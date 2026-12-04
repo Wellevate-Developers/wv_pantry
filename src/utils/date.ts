@@ -1,4 +1,4 @@
-/** Lea Marie Somoson - Created Created Data Table **/
+/** Lea Marie Somoson - Date Utility Functions AND Helpers **/
 
 // --- Helpers ---
 type DateInput = Date | string | undefined;

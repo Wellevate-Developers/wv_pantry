@@ -1,4 +1,4 @@
-/** Lea Marie Somoson - Created Created Data Table **/
+/** Lea Marie Somoson - Created Created Data Table + Implemented search + sorting functionality within the data table using tanstacks **/
 
 "use client";
 

@@ -1,4 +1,5 @@
 // Russel - Created Card that shows the Percent, Latest Acquisition Date (Refill), and Nearest Expiry Date.
+// Lea - Fixed labels for clearer message + bug fix on the filtering the nearest expiry date + last acquisition date
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SerializedItem } from "@/lib/mongo/pantry";
